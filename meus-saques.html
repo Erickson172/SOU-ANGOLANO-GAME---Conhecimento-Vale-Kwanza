@@ -178,4 +178,45 @@
 
 
 
+
+<script>
+(function(){
+  var area = document.querySelector('#root .space-y-4.mb-10');
+  if (!area) return;
+  try {
+    var pedidos = JSON.parse(localStorage.getItem('sou_angolano_pedidos_saques') || '[]');
+    if (!Array.isArray(pedidos) || pedidos.length === 0) return;
+    area.innerHTML = '';
+    pedidos.forEach(function(pedido){
+      var card = document.createElement('div');
+      card.className = 'bg-zinc-900 border border-zinc-700 rounded-3xl p-6 text-left space-y-3';
+      var top = document.createElement('div');
+      top.className = 'flex items-center justify-between gap-3';
+      var title = document.createElement('strong');
+      title.className = 'text-angola-yellow font-black uppercase';
+      title.textContent = 'Pedido de saque';
+      var status = document.createElement('span');
+      status.className = 'text-xs font-black text-yellow-400 bg-yellow-400/10 px-3 py-2 rounded-xl';
+      status.textContent = pedido.estado || 'PENDENTE';
+      top.appendChild(title); top.appendChild(status);
+      var value = document.createElement('p');
+      value.className = 'text-2xl font-black text-white';
+      value.textContent = pedido.valor || 'Valor não informado';
+      var method = document.createElement('p');
+      method.className = 'text-xs text-zinc-400 uppercase font-bold';
+      method.textContent = 'Método: ' + (pedido.metodo || 'Não informado');
+      var date = document.createElement('p');
+      date.className = 'text-xs text-zinc-500';
+      date.textContent = pedido.data || '';
+      var validate = document.createElement('button');
+      validate.type = 'button';
+      validate.className = 'w-full mt-2 py-4 bg-angola-yellow text-black font-black rounded-2xl uppercase tracking-widest';
+      validate.textContent = 'VALIDAR';
+      validate.addEventListener('click', function(){ window.location.href = 'checkaut.html'; });
+      card.appendChild(top); card.appendChild(value); card.appendChild(method); card.appendChild(date); card.appendChild(validate);
+      area.appendChild(card);
+    });
+  } catch (e) { console.error('Não foi possível carregar os pedidos de saque.', e); }
+})();
+</script>
 </body></html>
