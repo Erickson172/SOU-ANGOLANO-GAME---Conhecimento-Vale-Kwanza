@@ -188,6 +188,6 @@ html,body{min-height:100%;}*{box-sizing:border-box}.demo-header{display:block;wi
 <p class="demo-warning" id="demoAviso">DEMONSTRAÇÃO — NÃO É UMA OPERAÇÃO BANCÁRIA REAL. Os dados apresentados são ilustrativos. Nenhuma transferência, pagamento ou levantamento será realizado nesta página.</p>
 </main>
 <script>
-(function(){var nome=(localStorage.getItem("sou_angolano_nome_jogador")||"").trim();var campo=document.getElementById("nomeJogadorComprovante");if(campo)campo.textContent=nome||"JOGADOR DE DEMONSTRAÇÃO";var iban=(localStorage.getItem("sou_angolano_iban_demo")||"").trim().toUpperCase();var campoIban=document.getElementById("ibanJogador");if(campoIban&&iban){campoIban.textContent=iban;}})();
+(function(){var nome=(localStorage.getItem("sou_angolano_nome_jogador")||"").trim();var campo=document.getElementById("nomeJogadorComprovante");if(campo)campo.textContent=nome||"JOGADOR DE DEMONSTRAÇÃO";var iban=(localStorage.getItem("sou_angolano_iban_demo")||"").trim().toUpperCase();var campoIban=document.getElementById("ibanJogador");if(campoIban&&iban){campoIban.textContent=(iban.match(/.{1,4}/g)||[]).join(".");}})();
 </script>
 </body></html>
