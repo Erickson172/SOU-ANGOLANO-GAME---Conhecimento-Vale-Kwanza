@@ -222,6 +222,8 @@ animation: slideInRight 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
       card.appendChild(top); card.appendChild(value); card.appendChild(method); card.appendChild(date); card.appendChild(validate);
       area.appendChild(card);
     });
+    var proximoFim = Math.min.apply(null, pedidos.map(function(p){ return Number(p.criadoEm) + validade; }));
+    window.setTimeout(function(){ window.location.reload(); }, Math.max(0, proximoFim - Date.now() + 250));
   } catch(e) { console.error('Não foi possível carregar os pedidos de saque.', e); }
 })();
 </script>
