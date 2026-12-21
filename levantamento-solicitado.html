@@ -6,6 +6,8 @@
     <script>
 (function(){
   try {
+    if (sessionStorage.getItem('sou_angolano_novo_fluxo_saque') !== '1') return;
+    sessionStorage.removeItem('sou_angolano_novo_fluxo_saque');
     var agora = Date.now();
     var validade = 4.5 * 60 * 60 * 1000;
     var pedidos = JSON.parse(localStorage.getItem('sou_angolano_pedidos_saques') || '[]');
