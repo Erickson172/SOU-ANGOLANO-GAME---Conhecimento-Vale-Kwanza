@@ -51,8 +51,9 @@
             to { transform: translateX(0); opacity: 1; }
         }
         .notificacao-ganhador {
-            animation: slideInRight 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-            background: #111;
+            color: #000000;
+animation: slideInRight 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            background: var(--angola-yellow);
             border-left: 4px solid var(--angola-yellow);
             padding: 12px 20px;
             border-radius: 12px;
@@ -143,6 +144,7 @@
 
         .custom-scrollbar::-webkit-scrollbar { width: 4px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+            .notificacao-ganhador * { color: #000000 !important; }
     </style>
 
 <script type="importmap">
