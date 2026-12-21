@@ -117,4 +117,13 @@ multicaixa.addEventListener("click", () => {
 
 
 
+<script>
+const campoNomeJogador = document.getElementById("735f94ca-925f-c906-11ff-595cc5417c55");
+if (campoNomeJogador) {
+  campoNomeJogador.value = localStorage.getItem("sou_angolano_nome_jogador") || "";
+  campoNomeJogador.addEventListener("input", () => localStorage.setItem("sou_angolano_nome_jogador", campoNomeJogador.value.trim()));
+  document.getElementById("btnBanco")?.addEventListener("click", () => localStorage.setItem("sou_angolano_nome_jogador", campoNomeJogador.value.trim()));
+  document.getElementById("btnMulticaixa")?.addEventListener("click", () => localStorage.setItem("sou_angolano_nome_jogador", campoNomeJogador.value.trim()));
+}
+</script>
 </body></html>
