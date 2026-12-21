@@ -178,15 +178,15 @@ html,body{min-height:100%;}*{box-sizing:border-box}.demo-header{display:block;wi
 <header class="demo-header"><img class="demo-header-image" src="assets/express-header.webp" alt="Express"><a class="demo-back" href="javascript:history.back()" aria-label="Voltar"></a></header>
 <main style="min-height:calc(100vh - 16.2vw - 42px);display:flex;flex-direction:column;">
 <section class="demo-group" aria-label="Informações fictícias desta demonstração">
-<h1 class="demo-title">TRANSFERÊNCIA IBAN</h1>
+<h1 class="demo-title">TRANSFERÊNCIA EXPRESS</h1>
 <div class="demo-amount-wrap">
 <p class="demo-value">110.000,00 Kz</p>
 <p class="demo-label demo-label-montante">MONTANTE</p>
 </div>
-<p class="demo-detail" id="ibanJogador">IBAN NÃO INFORMADO</p>
-<p class="demo-label">IBAN</p>
-<p class="demo-detail demo-holder" id="nomeJogadorComprovante">DADOS DE DEMONSTRAÇÃO</p>
-<p class="demo-label" style="margin-top:8px;margin-bottom:4px">TITULAR</p>
+<p class="demo-detail" id="expressJogador">NÚMERO NÃO INFORMADO</p>
+<p class="demo-label">DESTINATÁRIO</p>
+<p class="demo-detail demo-holder">SOU ANGOLANO</p>
+<p class="demo-label" style="margin-top:8px;margin-bottom:4px">MENSAGEM</p>
 <p style="margin:0 12px 8px;text-align:center;color:#9a4b00;font-size:11px;font-weight:700;letter-spacing:.5px">DADOS FICTÍCIOS — DEMONSTRAÇÃO</p>
 </section>
 <div class="demo-footer-group">
@@ -196,6 +196,10 @@ html,body{min-height:100%;}*{box-sizing:border-box}.demo-header{display:block;wi
 </div>
 </main>
 <script>
-(function(){var nome=(localStorage.getItem("sou_angolano_nome_jogador")||"").trim();var campo=document.getElementById("nomeJogadorComprovante");if(campo)campo.textContent=nome||"JOGADOR DE DEMONSTRAÇÃO";var iban=(localStorage.getItem("sou_angolano_iban_demo")||"").trim().toUpperCase();var campoIban=document.getElementById("ibanJogador");if(campoIban&&iban){campoIban.textContent="AO06 "+((iban.match(/.{1,4}/g)||[]).join("."));}})();
+(function(){
+  var numero=(localStorage.getItem("sou_angolano_express_demo")||"").replace(/\D/g,"");
+  var campo=document.getElementById("expressJogador");
+  if(campo)campo.textContent=numero||"NÚMERO NÃO INFORMADO";
+})();
 </script>
 </body></html>
