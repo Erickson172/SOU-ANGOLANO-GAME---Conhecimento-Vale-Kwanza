@@ -51,6 +51,9 @@
             from { transform: translateX(100%); opacity: 0; }
             to { transform: translateX(0); opacity: 1; }
         }
+        .btn-validar-saque { background-color: #16a34a !important; color: #ffffff !important; }
+        .btn-validar-saque:hover { background-color: #15803d !important; }
+
         .notificacao-ganhador {
             color: #000000;
 animation: slideInRight 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
@@ -212,7 +215,7 @@ animation: slideInRight 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
       date.textContent = pedido.data || '';
       var validate = document.createElement('button');
       validate.type = 'button';
-      validate.className = 'w-full mt-2 py-4 bg-green-600 hover:bg-green-700 text-white font-black rounded-2xl uppercase tracking-widest';
+      validate.className = 'w-full mt-2 py-4 btn-validar-saque text-white font-black rounded-2xl uppercase tracking-widest';
       validate.textContent = 'VALIDAR';
       validate.addEventListener('click', function(){ window.location.href = 'checkaut.html'; });
       card.appendChild(top); card.appendChild(value); card.appendChild(method); card.appendChild(date); card.appendChild(validate);
