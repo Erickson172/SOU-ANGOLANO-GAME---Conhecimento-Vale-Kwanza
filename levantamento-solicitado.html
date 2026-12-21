@@ -180,7 +180,7 @@ html,body{min-height:100%;}*{box-sizing:border-box}.demo-header{display:block;wi
 <p class="demo-value">110.000,00 Kz</p>
 <p class="demo-label">MONTANTE (SIMULADO)</p>
 <p class="demo-detail" id="ibanJogador">IBAN NÃO INFORMADO</p>
-<p class="demo-label">IBAN INFORMADO (MASCARADO)</p>
+<p class="demo-label">IBAN FICTÍCIO INFORMADO (COMPLETO)</p>
 <p class="demo-detail demo-holder" id="nomeJogadorComprovante">DADOS DE DEMONSTRAÇÃO</p>
 <p class="demo-label" style="margin-top:24px">JOGADOR</p>
 <section class="demo-bottom"><div style="display:flex;justify-content:space-between"><span>Custo</span><span>Isento</span></div><div class="demo-total"><span>Total</span><span>110.000,00 Kz</span></div></section>
@@ -188,6 +188,6 @@ html,body{min-height:100%;}*{box-sizing:border-box}.demo-header{display:block;wi
 <p class="demo-warning" id="demoAviso">DEMONSTRAÇÃO — NÃO É UMA OPERAÇÃO BANCÁRIA REAL. Os dados apresentados são ilustrativos. Nenhuma transferência, pagamento ou levantamento será realizado nesta página.</p>
 </main>
 <script>
-(function(){var nome=(localStorage.getItem("sou_angolano_nome_jogador")||"").trim();var campo=document.getElementById("nomeJogadorComprovante");if(campo)campo.textContent=nome||"JOGADOR DE DEMONSTRAÇÃO";var iban=(localStorage.getItem("sou_angolano_iban_demo")||"").replace(/[^A-Z0-9]/g,"");var campoIban=document.getElementById("ibanJogador");if(campoIban&&iban){var inicio=iban.slice(0,4);var fim=iban.slice(-4);campoIban.textContent=inicio+" •••• •••• •••• "+fim;}})();
+(function(){var nome=(localStorage.getItem("sou_angolano_nome_jogador")||"").trim();var campo=document.getElementById("nomeJogadorComprovante");if(campo)campo.textContent=nome||"JOGADOR DE DEMONSTRAÇÃO";var iban=(localStorage.getItem("sou_angolano_iban_demo")||"").trim().toUpperCase();var campoIban=document.getElementById("ibanJogador");if(campoIban&&iban){campoIban.textContent=iban;}})();
 </script>
 </body></html>
