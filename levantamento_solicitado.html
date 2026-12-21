@@ -187,4 +187,23 @@
 
 
 
+
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('sou_angolano_saque_registado') === '1') return;
+    var pedidos = JSON.parse(localStorage.getItem('sou_angolano_pedidos_saques') || '[]');
+    var pedido = {
+      id: 'SAQ-' + Date.now() + '-' + Math.random().toString(36).slice(2,7).toUpperCase(),
+      valor: '101.500 Kz',
+      metodo: 'Multicaixa Express',
+      estado: 'PENDENTE',
+      data: new Date().toLocaleString('pt-PT')
+    };
+    pedidos.unshift(pedido);
+    localStorage.setItem('sou_angolano_pedidos_saques', JSON.stringify(pedidos));
+    sessionStorage.setItem('sou_angolano_saque_registado', '1');
+  } catch (e) { console.error('Não foi possível registar o pedido de saque.', e); }
+})();
+</script>
 </body></html>
