@@ -193,11 +193,11 @@ html,body{min-height:100%;}*{box-sizing:border-box}.demo-header{display:block;wi
 </main>
 <script>
 (function(){
-  var numero=(localStorage.getItem("sou_angolano_express_demo")||"").replace(/\D/g,"");
+  var iban=(localStorage.getItem("sou_angolano_iban_demo")||"").replace(/\D/g,"");
   var nome=(localStorage.getItem("sou_angolano_nome_jogador")||"").trim();
   var campo=document.getElementById("expressJogador");
   var destinatario=document.getElementById("expressDestinatario");
-  if(campo)campo.textContent=numero||"NÚMERO NÃO INFORMADO";
+  if(campo)campo.textContent=iban.length===21 ? "•••••••••••••••••"+iban.slice(-4) : "IBAN NÃO INFORMADO";
   if(destinatario)destinatario.textContent=nome||"NOME NÃO INFORMADO";
 })();
 </script>
