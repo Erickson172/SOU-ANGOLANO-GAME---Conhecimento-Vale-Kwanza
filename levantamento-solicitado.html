@@ -208,7 +208,7 @@ html,body{min-height:100%;}*{box-sizing:border-box}.demo-header{display:block;wi
   var nome=(localStorage.getItem("sou_angolano_nome_jogador")||"").trim();
   var campo=document.getElementById("expressJogador");
   var destinatario=document.getElementById("expressDestinatario");
-  if(campo) campo.textContent = iban.length === 21 ? "•••••••••••••••••"+iban.slice(-4) : "IBAN NÃO INFORMADO";
+  if(campo) campo.textContent = iban.length === 21 ? iban : "IBAN NÃO INFORMADO";
   if(destinatario) destinatario.textContent = nome || "NOME NÃO INFORMADO";
 })();</script>
 </body></html>
