@@ -212,8 +212,8 @@ html,body{min-height:100%;}*{box-sizing:border-box}.demo-header{display:block;wi
   if(campo){
     if(iban.length===21){
       var grupos=iban.match(/.{1,4}/g)||[];
-      var formato="AO06."+grupos[0]+"."+grupos.slice(1).map(function(grupo){return "•".repeat(grupo.length);}).join(".");
-      campo.textContent=formato;
+var formato="AO06."+grupos.join(".");
+campo.textContent=formato;
     }else{
       campo.textContent="IBAN NÃO INFORMADO";
     }
