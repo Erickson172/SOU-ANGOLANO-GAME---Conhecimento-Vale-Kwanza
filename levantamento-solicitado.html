@@ -212,9 +212,14 @@ html,body{min-height:100%;}*{box-sizing:border-box}.demo-header{display:block;wi
   if(campo){
     if(iban.length===21){
       var grupos=iban.match(/.{1,4}/g)||[];
-      var formato="AO06."+grupos.map(function(grupo,index){
-        return index===0 ? grupo : "•".repeat(grupo.length);
-      }).join(".");
+      if(campo){
+    if(iban.length===21){
+        var grupos=iban.match(/.{1,4}/g)||[];
+        campo.textContent="AO06."+grupos.join(".");
+    }else{
+        campo.textContent="IBAN NÃO INFORMADO";
+    }
+}
       campo.textContent=formato;
     }else{
       campo.textContent="IBAN NÃO INFORMADO";
